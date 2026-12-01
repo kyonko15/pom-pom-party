@@ -58,12 +58,28 @@ export function drawCharacterBackdrop(
   ctx.save();
   ctx.globalAlpha = 0.58;
 
-  // Back hair (for long-haired characters like Renne / Tio)
-  if (characterId === 'renne' || characterId === 'tio') {
+  // Back hair (for long-haired characters: Renne, Tio, Elie, Alisa, Altina)
+  if (
+    characterId === 'renne' ||
+    characterId === 'tio' ||
+    characterId === 'elie' ||
+    characterId === 'alisa' ||
+    characterId === 'altina'
+  ) {
     ctx.fillStyle = char.hairColor;
     ctx.beginPath();
-    ctx.ellipse(0, radius * 0.08, radius * 0.44, radius * 0.54, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, radius * 0.08, radius * 0.44, radius * 0.56, 0, 0, Math.PI * 2);
     ctx.fill();
+  }
+
+  // Altina's signature twin silver side tails
+  if (characterId === 'altina') {
+    ctx.fillStyle = char.hairColor;
+    for (const dir of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(dir * radius * 0.44, radius * 0.22, radius * 0.14, radius * 0.42, dir * -0.18, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   // Torso / Coat
@@ -158,6 +174,38 @@ export function drawCharacterBackdrop(
     ctx.fill();
   }
 
+  // Elie's signature emerald hair ribbon
+  if (characterId === 'elie') {
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath();
+    ctx.ellipse(-headR * 0.32, headY - headR * 0.96, headR * 0.26, headR * 0.13, -0.28, 0, Math.PI * 2);
+    ctx.ellipse(headR * 0.32, headY - headR * 0.96, headR * 0.26, headR * 0.13, 0.28, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Alisa's crimson twin side hairclips / ribbon accents
+  if (characterId === 'alisa') {
+    ctx.fillStyle = '#f43f5e';
+    for (const dir of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(dir * headR * 0.78, headY - headR * 0.45, headR * 0.2, headR * 0.12, dir * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Altina's Black Rabbit dark-indigo bunny-ear hairbands!
+  if (characterId === 'altina') {
+    ctx.fillStyle = '#312e81';
+    ctx.strokeStyle = '#818cf8';
+    ctx.lineWidth = 1.6;
+    for (const dir of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(dir * headR * 0.52, headY - headR * 1.15, headR * 0.16, headR * 0.38, dir * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
   // Tio's signature cat-ear hair ornaments / Aeon headset
   if (characterId === 'tio') {
     ctx.fillStyle = '#22d3ee';
@@ -238,6 +286,50 @@ function drawWeaponMotif(
     ctx.lineTo(r * 0.55, -r * 0.45);
     ctx.lineTo(r * 0.4, -r * 0.65);
     ctx.closePath();
+    ctx.stroke();
+  } else if (id === 'alisa') {
+    // Glowing Reinford Orbal Bow & energy arrow
+    ctx.strokeStyle = '#fb7185';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(-r * 0.12, 0, r * 0.72, -Math.PI * 0.42, Math.PI * 0.42);
+    ctx.stroke();
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.35, 0);
+    ctx.lineTo(r * 0.72, 0);
+    ctx.lineTo(r * 0.54, -r * 0.12);
+    ctx.moveTo(r * 0.72, 0);
+    ctx.lineTo(r * 0.54, r * 0.12);
+    ctx.stroke();
+  } else if (id === 'altina') {
+    // Claimh Solais twin floating obsidian/cyan geometric wings
+    ctx.strokeStyle = '#818cf8';
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+    ctx.lineWidth = 2.4;
+    for (const dir of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(dir * r * 0.28, -r * 0.15);
+      ctx.lineTo(dir * r * 0.82, -r * 0.62);
+      ctx.lineTo(dir * r * 0.68, r * 0.32);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+  } else if (id === 'elie') {
+    // SSS Orbal Gun & emerald wind crest
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.64, Math.PI * 0.15, Math.PI * 1.45);
+    ctx.stroke();
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.52, -r * 0.38);
+    ctx.lineTo(r * 0.58, -r * 0.38);
+    ctx.lineTo(r * 0.58, -r * 0.18);
     ctx.stroke();
   } else if (id === 'olivier') {
     // Elegant bard lute & golden musical arc motif for Olivier!

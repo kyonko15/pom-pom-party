@@ -367,8 +367,8 @@ test('PomAI 14-move heuristic prioritizes S-Pom +100 CP harvest and smart Counte
   assert.ok(moves[0].col === 5 || moves[0].col === 6);
   assert.equal(moves[0].cpEarned, 103);
 
-  // Test Hard AI (Tio) Counter-Defense & Lethal Attack craft decisions
-  const tio = new PomAI('hard');
+  // Test Nightmare AI (Tio) Counter-Defense & Lethal Attack craft decisions
+  const tio = new PomAI('nightmare');
   const baseEngine = new PomGameEngine({ seed: 12, initialRows: 4, skipStartIntro: true });
   baseEngine.start();
   const ownSnap = baseEngine.getSnapshot();
@@ -387,11 +387,11 @@ test('PomAI 14-move heuristic prioritizes S-Pom +100 CP harvest and smart Counte
   assert.equal(tio.decideCraftAction(ownSnap, oppSnap).action, 'attack');
 });
 
-test('Headless PvE simulation (Roberts Easy vs Tio Hard) resolves decisively without stalemate', () => {
-  const p1 = new PomGameEngine({ seed: 7777, initialRows: 4, skipStartIntro: true, speedProfile: 'pve_hard' });
-  const p2 = new PomGameEngine({ seed: 7777, initialRows: 4, skipStartIntro: true, speedProfile: 'pve_hard' });
-  const ai1 = new PomAI('easy');
-  const ai2 = new PomAI('hard');
+test('Headless PvE simulation (Roberts Novice vs Tio Nightmare) resolves decisively without stalemate', () => {
+  const p1 = new PomGameEngine({ seed: 7777, initialRows: 4, skipStartIntro: true, speedProfile: 'pve_nightmare' });
+  const p2 = new PomGameEngine({ seed: 7777, initialRows: 4, skipStartIntro: true, speedProfile: 'pve_nightmare' });
+  const ai1 = new PomAI('novice');
+  const ai2 = new PomAI('nightmare');
   p1.start();
   p2.start();
 

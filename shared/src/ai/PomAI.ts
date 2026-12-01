@@ -49,45 +49,130 @@ interface DifficultyParams {
 }
 
 const DIFFICULTY_PARAMS: Record<AIDifficulty, DifficultyParams> = {
-  // 简单 · 罗伯兹主任（轻松入门：落子从容、失误较多、很少软降且防御反应慢）
-  easy: {
-    thinkDelayMin: 0.88,
-    thinkDelayMax: 1.4,
-    moveInterval: 0.34,
-    softDropChance: 0.08,
-    suboptimalChance: 0.68,
-    suboptimalPoolSize: 9,
-    craftCheckInterval: 2.2,
+  // LV.1 入门 · 罗伯兹主任
+  novice: {
+    thinkDelayMin: 0.95,
+    thinkDelayMax: 1.5,
+    moveInterval: 0.36,
+    softDropChance: 0.05,
+    suboptimalChance: 0.74,
+    suboptimalPoolSize: 10,
+    craftCheckInterval: 2.4,
     defenseCenterThreshold: 11,
-    defenseHesitateChance: 0.68,
+    defenseHesitateChance: 0.72,
     counterSumThreshold: 13,
     attackMinLevel: 3,
     attackMaxHoardLevel: 3,
     attackSafeCenterMax: 8,
     lethalDetect: false,
   },
-  // 普通 · 奥利维尔（适中友好：中等思考节奏、偶尔失误、攻防留有反制空间）
-  normal: {
-    thinkDelayMin: 0.44,
-    thinkDelayMax: 0.7,
-    moveInterval: 0.165,
-    softDropChance: 0.45,
-    suboptimalChance: 0.32,
-    suboptimalPoolSize: 5,
-    craftCheckInterval: 0.95,
+  // LV.2 简单 · 艾莉
+  easy: {
+    thinkDelayMin: 0.72,
+    thinkDelayMax: 1.12,
+    moveInterval: 0.27,
+    softDropChance: 0.16,
+    suboptimalChance: 0.56,
+    suboptimalPoolSize: 8,
+    craftCheckInterval: 1.75,
+    defenseCenterThreshold: 11,
+    defenseHesitateChance: 0.52,
+    counterSumThreshold: 13,
+    attackMinLevel: 3,
+    attackMaxHoardLevel: 3,
+    attackSafeCenterMax: 8,
+    lethalDetect: false,
+  },
+  // LV.3 轻度 · 亚莉莎
+  casual: {
+    thinkDelayMin: 0.55,
+    thinkDelayMax: 0.86,
+    moveInterval: 0.21,
+    softDropChance: 0.3,
+    suboptimalChance: 0.42,
+    suboptimalPoolSize: 6,
+    craftCheckInterval: 1.25,
     defenseCenterThreshold: 10,
-    defenseHesitateChance: 0.28,
+    defenseHesitateChance: 0.36,
     counterSumThreshold: 12,
     attackMinLevel: 3,
     attackMaxHoardLevel: 4,
     attackSafeCenterMax: 8,
     lethalDetect: false,
   },
-  // 困难 · 缇欧（闪 4 最强 Boss 级压迫：高速精准连击 + 攒 5~7 档瞬间斩杀突袭）
+  // LV.4 普通 · 奥利维尔
+  normal: {
+    thinkDelayMin: 0.4,
+    thinkDelayMax: 0.64,
+    moveInterval: 0.155,
+    softDropChance: 0.48,
+    suboptimalChance: 0.28,
+    suboptimalPoolSize: 5,
+    craftCheckInterval: 0.9,
+    defenseCenterThreshold: 10,
+    defenseHesitateChance: 0.24,
+    counterSumThreshold: 12,
+    attackMinLevel: 3,
+    attackMaxHoardLevel: 4,
+    attackSafeCenterMax: 8,
+    lethalDetect: false,
+  },
+  // LV.5 进阶 · 黎恩
+  advanced: {
+    thinkDelayMin: 0.26,
+    thinkDelayMax: 0.43,
+    moveInterval: 0.115,
+    softDropChance: 0.68,
+    suboptimalChance: 0.16,
+    suboptimalPoolSize: 3,
+    craftCheckInterval: 0.6,
+    defenseCenterThreshold: 9,
+    defenseHesitateChance: 0.14,
+    counterSumThreshold: 11,
+    attackMinLevel: 4,
+    attackMaxHoardLevel: 5,
+    attackSafeCenterMax: 8,
+    lethalDetect: true,
+  },
+  // LV.6 高阶 · 亚尔缇娜（黑兔战术演算）
+  expert: {
+    thinkDelayMin: 0.16,
+    thinkDelayMax: 0.28,
+    moveInterval: 0.085,
+    softDropChance: 0.84,
+    suboptimalChance: 0.08,
+    suboptimalPoolSize: 2,
+    craftCheckInterval: 0.42,
+    defenseCenterThreshold: 9,
+    defenseHesitateChance: 0.06,
+    counterSumThreshold: 11,
+    attackMinLevel: 4,
+    attackMaxHoardLevel: 5,
+    attackSafeCenterMax: 8,
+    lethalDetect: true,
+  },
+  // LV.7 困难 · 玲
   hard: {
+    thinkDelayMin: 0.095,
+    thinkDelayMax: 0.17,
+    moveInterval: 0.062,
+    softDropChance: 0.94,
+    suboptimalChance: 0.03,
+    suboptimalPoolSize: 2,
+    craftCheckInterval: 0.28,
+    defenseCenterThreshold: 9,
+    defenseHesitateChance: 0.02,
+    counterSumThreshold: 10,
+    attackMinLevel: 4,
+    attackMaxHoardLevel: 6,
+    attackSafeCenterMax: 8,
+    lethalDetect: true,
+  },
+  // LV.8 噩梦 · 缇欧（闪 4 最强 Boss 级压迫）
+  nightmare: {
     thinkDelayMin: 0.045,
-    thinkDelayMax: 0.095,
-    moveInterval: 0.046,
+    thinkDelayMax: 0.09,
+    moveInterval: 0.045,
     softDropChance: 0.99,
     suboptimalChance: 0.0,
     suboptimalPoolSize: 1,
@@ -490,18 +575,21 @@ export class PomAI {
       }
     }
 
-    // 4. Heavy decisive offensive bursts (save for 4~7 LV instead of wasting weak pokes!)
+    // 4. Heavy decisive offensive bursts (higher tiers hoard larger bursts & punish exposed stacks!)
+    const isHighTier =
+      this.difficulty === 'advanced' ||
+      this.difficulty === 'expert' ||
+      this.difficulty === 'hard' ||
+      this.difficulty === 'nightmare';
     if (myCenter <= p.attackSafeCenterMax && myPending <= 1) {
-      // Punish opponent immediately if their center column is already high (7+) and we have 3+ LV
-      if (this.difficulty !== 'easy' && level >= 3 && oppCenter >= 7) {
+      if (isHighTier && level >= 3 && oppCenter >= 7) {
         return { action: 'attack' };
       }
       if (level >= p.attackMaxHoardLevel) {
         return { action: 'attack' };
       }
       if (level >= p.attackMinLevel) {
-        // Hard Tio frequently hoards to 6~7 LV for an overwhelming nuke unless opponent is exposed
-        if (this.difficulty === 'hard' && level < 6 && oppCenter < 7 && Math.random() < 0.55) {
+        if (this.difficulty === 'nightmare' && level < 6 && oppCenter < 7 && Math.random() < 0.55) {
           return { action: 'none' };
         }
         return { action: 'attack' };

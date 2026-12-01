@@ -44,7 +44,17 @@ export const DEFENSE_ANIM_SEC = 0.24; // Instant S-Craft Defense clear (<= 0.5s 
 export const SWAP_ANIM_SEC = 0.085;
 export const CRAFT_CUTIN_SEC = 0.28; // Snappy brief S-Craft flash
 
-export type SpeedProfileId = 'solo' | 'pve_easy' | 'pve_normal' | 'pve_hard' | 'pvp';
+export type SpeedProfileId =
+  | 'solo'
+  | 'pve_novice'
+  | 'pve_easy'
+  | 'pve_casual'
+  | 'pve_normal'
+  | 'pve_advanced'
+  | 'pve_expert'
+  | 'pve_hard'
+  | 'pve_nightmare'
+  | 'pvp';
 
 export interface SpeedProfileConfig {
   baseSpeed: number;
@@ -60,23 +70,53 @@ export interface SpeedProfileConfig {
  * Uses smoothstep(t / rampDurationSec) so speed glides upward imperceptibly with zero abrupt jumps.
  */
 export const SPEED_PROFILES: Record<SpeedProfileId, SpeedProfileConfig> = {
+  pve_novice: {
+    baseSpeed: 1.1,
+    rampDurationSec: 225,
+    maxSpeed: 2.6,
+    lineUpPaceScale: 1.22,
+  },
   pve_easy: {
-    baseSpeed: 1.15,
+    baseSpeed: 1.22,
     rampDurationSec: 210,
-    maxSpeed: 3.0,
-    lineUpPaceScale: 1.15,
+    maxSpeed: 3.1,
+    lineUpPaceScale: 1.12,
+  },
+  pve_casual: {
+    baseSpeed: 1.35,
+    rampDurationSec: 195,
+    maxSpeed: 3.65,
+    lineUpPaceScale: 1.04,
   },
   pve_normal: {
-    baseSpeed: 1.45,
+    baseSpeed: 1.48,
     rampDurationSec: 185,
-    maxSpeed: 4.2,
+    maxSpeed: 4.25,
     lineUpPaceScale: 0.96,
   },
+  pve_advanced: {
+    baseSpeed: 1.62,
+    rampDurationSec: 170,
+    maxSpeed: 4.9,
+    lineUpPaceScale: 0.89,
+  },
+  pve_expert: {
+    baseSpeed: 1.74,
+    rampDurationSec: 158,
+    maxSpeed: 5.5,
+    lineUpPaceScale: 0.83,
+  },
   pve_hard: {
-    baseSpeed: 1.9,
-    rampDurationSec: 140,
-    maxSpeed: 6.4,
-    lineUpPaceScale: 0.76,
+    baseSpeed: 1.85,
+    rampDurationSec: 148,
+    maxSpeed: 6.05,
+    lineUpPaceScale: 0.78,
+  },
+  pve_nightmare: {
+    baseSpeed: 1.95,
+    rampDurationSec: 135,
+    maxSpeed: 6.6,
+    lineUpPaceScale: 0.74,
   },
   pvp: {
     baseSpeed: 1.6,
@@ -101,7 +141,16 @@ export const PERIODIC_LINEUP_MAX_SEC = 21.0;
 export const EMPTY_ROW_REFILL_SEC = 0.85;
 export const FAST_REFILL_ROW_THRESHOLD = 4;
 
-export type CharacterId = 'rean' | 'renne' | 'lloyd' | 'tio' | 'olivier' | 'roberts';
+export type CharacterId =
+  | 'rean'
+  | 'alisa'
+  | 'altina'
+  | 'elie'
+  | 'lloyd'
+  | 'tio'
+  | 'renne'
+  | 'olivier'
+  | 'roberts';
 
 export interface CharacterProfile {
   id: CharacterId;
@@ -125,15 +174,35 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     eyeColor: '#b967c7',
     outfitColor: '#e5e7eb',
   },
-  renne: {
-    id: 'renne',
-    name: '玲',
-    title: '歼灭天使',
-    accentColor: '#c084fc',
-    secondaryColor: '#f472b6',
-    hairColor: '#c48fd8',
-    eyeColor: '#eab308',
-    outfitColor: '#e9d5ff',
+  alisa: {
+    id: 'alisa',
+    name: '亚莉莎',
+    title: '莱恩福尔特',
+    accentColor: '#f43f5e',
+    secondaryColor: '#fde047',
+    hairColor: '#f6d365',
+    eyeColor: '#d97706',
+    outfitColor: '#fff1f2',
+  },
+  altina: {
+    id: 'altina',
+    name: '亚尔缇娜',
+    title: '黑兔',
+    accentColor: '#818cf8',
+    secondaryColor: '#38bdf8',
+    hairColor: '#e2e8f0',
+    eyeColor: '#ef4444',
+    outfitColor: '#1e1b4b',
+  },
+  elie: {
+    id: 'elie',
+    name: '艾莉',
+    title: '特务支援课',
+    accentColor: '#34d399',
+    secondaryColor: '#fef08a',
+    hairColor: '#f3cf7a',
+    eyeColor: '#10b981',
+    outfitColor: '#f8fafc',
   },
   lloyd: {
     id: 'lloyd',
@@ -154,6 +223,16 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     hairColor: '#5eead4',
     eyeColor: '#22c55e',
     outfitColor: '#1e293b',
+  },
+  renne: {
+    id: 'renne',
+    name: '玲',
+    title: '歼灭天使',
+    accentColor: '#c084fc',
+    secondaryColor: '#f472b6',
+    hairColor: '#c48fd8',
+    eyeColor: '#eab308',
+    outfitColor: '#e9d5ff',
   },
   olivier: {
     id: 'olivier',
@@ -180,7 +259,16 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
 export const CHARACTER_LIST: CharacterProfile[] = Object.values(CHARACTERS);
 
 export interface AIPresetProfile {
-  difficulty: 'easy' | 'normal' | 'hard';
+  difficulty:
+    | 'novice'
+    | 'easy'
+    | 'casual'
+    | 'normal'
+    | 'advanced'
+    | 'expert'
+    | 'hard'
+    | 'nightmare';
+  level: number;
   characterId: CharacterId;
   label: string;
   tag: string;
@@ -188,29 +276,88 @@ export interface AIPresetProfile {
   speedProfile: SpeedProfileId;
 }
 
-export const AI_PRESETS: Record<'easy' | 'normal' | 'hard', AIPresetProfile> = {
-  easy: {
-    difficulty: 'easy',
+export const AI_DIFFICULTY_ORDER: readonly AIPresetProfile['difficulty'][] = [
+  'novice',
+  'easy',
+  'casual',
+  'normal',
+  'advanced',
+  'expert',
+  'hard',
+  'nightmare',
+] as const;
+
+export const AI_PRESETS: Record<AIPresetProfile['difficulty'], AIPresetProfile> = {
+  novice: {
+    difficulty: 'novice',
+    level: 1,
     characterId: 'roberts',
     label: '罗伯兹主任',
-    tag: '简单 EASY',
-    description: '轻松热身节奏，落子偏慢且偶有失误，下落提速温和。',
+    tag: 'LV.1 入门',
+    description: '超轻松热身，落子缓慢且常有失误，适合熟悉规则。',
+    speedProfile: 'pve_novice',
+  },
+  easy: {
+    difficulty: 'easy',
+    level: 2,
+    characterId: 'elie',
+    label: '艾莉',
+    tag: 'LV.2 简单',
+    description: '温柔稳健的支援课节奏，会做基础三消与少量防御。',
     speedProfile: 'pve_easy',
+  },
+  casual: {
+    difficulty: 'casual',
+    level: 3,
+    characterId: 'alisa',
+    label: '亚莉莎',
+    tag: 'LV.3 轻度',
+    description: '莱恩福尔特轻快打法，开始尝试连击与适度施压。',
+    speedProfile: 'pve_casual',
   },
   normal: {
     difficulty: 'normal',
+    level: 4,
     characterId: 'olivier',
     label: '奥利维尔',
-    tag: '普通 NORMAL',
-    description: '华丽稳健的攻防节奏，会主动制造连锁并伺机反制。',
+    tag: 'LV.4 普通',
+    description: '节奏舒展优雅，擅长适时连锁与 3~4 档攻防。',
     speedProfile: 'pve_normal',
+  },
+  advanced: {
+    difficulty: 'advanced',
+    level: 5,
+    characterId: 'rean',
+    label: '黎恩',
+    tag: 'LV.5 进阶',
+    description: '攻守均衡，下落提速加快，善用 4~5 档瞬发施压。',
+    speedProfile: 'pve_advanced',
+  },
+  expert: {
+    difficulty: 'expert',
+    level: 6,
+    characterId: 'altina',
+    label: '亚尔缇娜',
+    tag: 'LV.6 高阶',
+    description: '黑兔战术演算：精准控高、高速连击并主动抢收 S 波姆。',
+    speedProfile: 'pve_expert',
   },
   hard: {
     difficulty: 'hard',
+    level: 7,
+    characterId: 'renne',
+    label: '玲',
+    tag: 'LV.7 困难',
+    description: '凌厉高压打法，高速连锁、抢收 S 波姆与精准斩杀。',
+    speedProfile: 'pve_hard',
+  },
+  nightmare: {
+    difficulty: 'nightmare',
+    level: 8,
     characterId: 'tio',
     label: '缇欧',
-    tag: '困难 HARD',
-    description: '财团级高精度演算，高速连锁、抢收 S 波姆与精准相杀压制。',
-    speedProfile: 'pve_hard',
+    tag: 'LV.8 噩梦',
+    description: '财团最高算力 Boss：零失误极速运算、5~7 档核爆与瞬间相杀。',
+    speedProfile: 'pve_nightmare',
   },
 };

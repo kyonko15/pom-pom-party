@@ -119,7 +119,15 @@ export interface BoardSnapshot {
   stats: GameStats;
 }
 
-export type AIDifficulty = 'easy' | 'normal' | 'hard';
+export type AIDifficulty =
+  | 'novice'
+  | 'easy'
+  | 'casual'
+  | 'normal'
+  | 'advanced'
+  | 'expert'
+  | 'hard'
+  | 'nightmare';
 
 // Multiplayer protocol types (Phase 3)
 export interface RoomPlayerInfo {
