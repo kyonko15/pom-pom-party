@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Trails Orbal Network / Epstein Foundation sci-fi backdrop */
+.orbal-backdrop {
+  background-color: #060a1f;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 28%, rgba(168, 85, 247, 0.18), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.14), transparent 48%),
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+}
+
+.orbal-panel {
+  background: linear-gradient(155deg, rgba(12, 31, 68, 0.84), rgba(6, 15, 39, 0.9));
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 0 24px rgba(14, 165, 233, 0.14),
+    inset 0 1px 0 rgba(186, 230, 253, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.orbal-cp-box {
+  background: linear-gradient(180deg, rgba(11, 35, 76, 0.9), rgba(7, 20, 48, 0.94));
+  border: 1.5px solid rgba(103, 232, 249, 0.72);
+  box-shadow:
+    0 0 18px rgba(56, 189, 248, 0.25),
+    inset 0 0 18px rgba(14, 165, 233, 0.14);
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@pom/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx src/__tests__/engine.test.ts"
+  }
+}
